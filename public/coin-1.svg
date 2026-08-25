@@ -1,0 +1,13 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="coinBg1" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="200" fill="url(#coinBg1)"/>
+  <circle cx="256" cy="256" r="152" fill="#F8FAFC" fill-opacity="0.12" stroke="#E2E8F0" stroke-width="8"/>
+  <path d="M256 128C211.817 128 176 163.817 176 208C176 252.183 211.817 288 256 288H288C312.301 288 332 307.699 332 332C332 356.301 312.301 376 288 376H224C199.699 376 180 356.301 180 332" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round"/>
+  <path d="M256 384V128" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round"/>
+  <path d="M256 144V368" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round" opacity="0.6"/>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "TestToken (STT) Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "recipientAddress", "value": "REPLACE_WITH_A_SOLANA_ADDRESS" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Token info",
+      "request": { "method": "GET", "url": "{{baseUrl}}/token" }
+    },
+    {
+      "name": "Mint",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": \"{{recipientAddress}}\",\n  \"amount\": 50\n}"
+        },
+        "url": "{{baseUrl}}/mint"
+      }
+    },
+    {
+      "name": "Burn",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 20\n}" },
+        "url": "{{baseUrl}}/burn"
+      }
+    },
+    {
+      "name": "Balance",
+      "request": { "method": "GET", "url": "{{baseUrl}}/balance/{{recipientAddress}}" }
+    }
+  ]
+}

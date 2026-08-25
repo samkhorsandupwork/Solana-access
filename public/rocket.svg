@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rocketBg" x1="120" y1="78" x2="410" y2="442" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#EF4444"/>
+    </linearGradient>
+  </defs>
+  <path d="M296 112C372 118 396 164 404 210C362 250 330 282 286 328C250 294 218 260 176 214C196 150 238 112 296 112Z" fill="url(#rocketBg)"/>
+  <path d="M214 228L136 306C116 326 114 358 132 376L136 380C154 398 186 396 206 376L284 298L214 228Z" fill="#F8FAFC" fill-opacity="0.15"/>
+  <path d="M200 280L292 372" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round"/>
+  <path d="M232 196L300 264" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="310" cy="190" r="22" fill="#FDE68A"/>
+  <path d="M196 372L150 418L124 392L170 346L196 372Z" fill="#F8FAFC" fill-opacity="0.3"/>
+  <path d="M170 346L198 318" stroke="#F8FAFC" stroke-width="12" stroke-linecap="round"/>
+</svg>
