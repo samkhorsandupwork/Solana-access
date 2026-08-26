@@ -5,10 +5,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-test_token = "3FeUuCtVQ6NzHifvJtEJvmgQPg6GgB1zcSPfv9sGSv96"
+test_token = "WFbtxGsGPbedBazxRqM7WtPT29QjzCcyJdbQyYGuSUt"
 
 [programs.devnet]
-test_token = "3FeUuCtVQ6NzHifvJtEJvmgQPg6GgB1zcSPfv9sGSv96"
+test_token = "WFbtxGsGPbedBazxRqM7WtPT29QjzCcyJdbQyYGuSUt"
 
 [registry]
 url = "https://api.apr.dev"

@@ -1,7 +1,7 @@
 # Skill Test: Solana Smart Contract Development and Backend Integration (Anchor / Rust version)
 
 Rust + Anchor re-implementation of the original Solidity skill test (`TestToken` / `STT`).
-The Node.js/Express backend is the root project; the Anchor program lives in `program/`.
+The Node.js/Express backend is the root project; the Anchor program lives in `contract/`.
 
 Because Solana's account model is fundamentally different from the EVM's, this is
 **not** a line-for-line port of the Solidity contract — it satisfies the same
@@ -22,7 +22,6 @@ test-token-backend/              # Node.js/Express project (root)
 ├── package.json
 ├── .env.example
 ├── .gitignore
-├── Dockerfile
 ├── src/
 │   ├── index.js                 # process entrypoint (calls app.listen)
 │   ├── app.js                   # express app factory (used by index.js and tests)
@@ -58,22 +57,29 @@ test-token-backend/              # Node.js/Express project (root)
     └── tests/test_token.ts      # anchor-test-suite: initialize + mint + burn
 ```
 
-## Part 1 — Build & deploy the contract (`program/`)
+## Part 1 — Build & deploy the contract (`contract/`)
 
-Requires: Rust, Solana CLI, Anchor CLI (`avm install latest && avm use latest`).
+Requires: Node.js, Rust, Solana CLI 1.18.17, Anchor CLI 0.30.1, and the
+`nightly-2024-03-01` Rust toolchain used for Anchor 0.30 IDL generation.
 
 ```bash
-cd program
-anchor build
+rustup toolchain install nightly-2024-03-01
+avm install 0.30.1
+avm use 0.30.1
+cd contract
+npm install
+npm run build
 solana address -k target/deploy/test_token-keypair.json   # your program id
 ```
 
-Put that id into `program/programs/test_token/src/lib.rs` (`declare_id!`) and
-`program/Anchor.toml` (`[programs.devnet]`), then:
+Put that id into `contract/programs/test_token/src/lib.rs` (`declare_id!`) and
+`contract/Anchor.toml` (`[programs.localnet]` and `[programs.devnet]`), then:
 
 ```bash
-anchor build
-anchor deploy --provider.cluster devnet
+npm run build
+RUSTUP_TOOLCHAIN=nightly-2024-03-01 anchor deploy \
+  --provider.cluster devnet \
+  --provider.wallet /path/to/devnet-wallet.json
 cp target/idl/test_token.json ../src/idl.json
 ```
 
@@ -107,14 +113,15 @@ npm test
 Runs offline against the validation layer (bad addresses, bad amounts,
 malformed JSON) using Node's built-in test runner + supertest — no live
 cluster required. End-to-end program behavior (initialize/mint/burn against
-a real validator) is covered separately by `program/tests/test_token.ts`
-(`cd program && anchor test`).
-
-### Docker
+a local validator) is covered separately by `contract/tests/test_token.ts`.
+Create a disposable local wallet, then run the suite:
 
 ```bash
-docker build -t test-token-backend .
-docker run --env-file .env -p 3000:3000 test-token-backend
+cd contract
+mkdir -p .anchor
+solana-keygen new --no-bip39-passphrase --silent \
+  --outfile .anchor/test-wallet.json
+npm test
 ```
 
 ### Error handling

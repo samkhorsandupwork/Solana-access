@@ -2,7 +2,7 @@ use anchor_lang::prelude::*;
 
 // Replace with the address `anchor build` / `anchor keys list` gives you,
 // and keep it in sync with Anchor.toml.
-declare_id!("3FeUuCtVQ6NzHifvJtEJvmgQPg6GgB1zcSPfv9sGSv96");
+declare_id!("WFbtxGsGPbedBazxRqM7WtPT29QjzCcyJdbQyYGuSUt");
 
 const MAX_NAME_LEN: usize = 32;
 const MAX_SYMBOL_LEN: usize = 10;

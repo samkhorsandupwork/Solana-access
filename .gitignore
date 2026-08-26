@@ -3,8 +3,8 @@ node_modules/
 npm-debug.log*
 
 # Anchor / Solana build artifacts
-program/target/
-program/.anchor/
-program/node_modules/
-program/test-ledger/
+contract/target/
+contract/.anchor/
+contract/node_modules/
+contract/test-ledger/
 *.log

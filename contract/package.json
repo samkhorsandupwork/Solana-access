@@ -2,7 +2,8 @@
   "name": "test-token-program",
   "version": "1.0.0",
   "scripts": {
-    "test": "anchor test"
+    "build": "RUSTUP_TOOLCHAIN=nightly-2024-03-01 anchor build",
+    "test": "COPYFILE_DISABLE=1 RUSTUP_TOOLCHAIN=nightly-2024-03-01 anchor test --provider.cluster localnet --provider.wallet .anchor/test-wallet.json"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.30.1",
